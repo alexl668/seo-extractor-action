@@ -1,0 +1,20 @@
+name: 'SEO Extractor'
+description: 'Extract SEO metadata (title, meta, OG tags, canonical) from URLs'
+inputs:
+  url:
+    description: 'URL to analyze'
+    required: true
+  output:
+    description: 'Output format (table, json, csv)'
+    required: false
+    default: 'table'
+runs:
+  using: 'composite'
+  steps:
+    - run: pip install requests beautifulsoup4 rich click lxml
+      shell: bash
+    - run: python ${{ github.action_path }}/seo_extractor.py --url "${{ inputs.url }}" --output "${{ inputs.output }}"
+      shell: bash
+branding:
+  icon: 'search'
+  color: 'blue'
